@@ -6,7 +6,7 @@ Ajaia take-home: a lightweight collaborative document editor.
 
 - **Live app:** https://ajaia-doc-editor-jet.vercel.app
 - **Walkthrough video:** see `video-url.txt`
-- **Source code:** this folder; also at [add repo link]
+- **Source code:** this folder; also at https://github.com/sid3github/ajaia-doc-editor
 
 ## Demo accounts
 

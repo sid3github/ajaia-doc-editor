@@ -7,7 +7,7 @@ A lightweight Google Docs-style editor: rich-text documents with autosave, `.txt
 - **Live app:** https://ajaia-doc-editor-jet.vercel.app
 - **Drive folder (code, docs, video link, samples):** [add Drive link]
 - **Walkthrough video (3–5 min):** [add video link]
-- **Repository:** [add repo link]
+- **Repository:** https://github.com/sid3github/ajaia-doc-editor
 
 ## Demo accounts
 

@@ -77,7 +77,7 @@ What works end to end:
 You need Node 20+, a free [Clerk](https://clerk.com) account and a free [Neon](https://neon.tech) Postgres database.
 
 ```bash
-git clone [add repo link] ajaia-doc-editor
+git clone https://github.com/sid3github/ajaia-doc-editor.git
 cd ajaia-doc-editor
 npm install
 cp .env.example .env.local
