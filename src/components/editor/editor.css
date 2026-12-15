@@ -1,0 +1,217 @@
+/*
+ * Document typography for the editor sheet. Tailwind's preflight resets
+ * headings, lists and margins, so the document's own type scale lives here.
+ * Colors fall back to the literal token values in case the theme variables
+ * are inlined rather than emitted.
+ */
+
+.doc-prose {
+  --doc-ink: var(--color-ink, #1c1c1a);
+  --doc-muted: var(--color-ink-muted, #5f5e5a);
+  --doc-faint: var(--color-ink-faint, #8f8e89);
+  --doc-line: var(--color-line, #e6e5e1);
+  --doc-line-strong: var(--color-line-strong, #d4d3ce);
+  --doc-accent: var(--color-accent, #2f5bd3);
+  --doc-code-bg: #f3f2ef;
+
+  position: relative;
+  min-height: 50vh;
+  outline: none;
+  color: var(--doc-ink);
+  font-size: 16px;
+  line-height: 1.7;
+  letter-spacing: -0.003em;
+  overflow-wrap: break-word;
+  caret-color: var(--doc-accent);
+  font-feature-settings: "kern", "liga", "calt";
+}
+
+@media (min-width: 640px) {
+  .doc-prose {
+    font-size: 17px;
+  }
+}
+
+/* Vertical rhythm: space between blocks, none before the first. */
+.doc-prose > * + * {
+  margin-top: 0.85em;
+}
+
+/* Headings */
+.doc-prose h1,
+.doc-prose h2,
+.doc-prose h3 {
+  color: var(--doc-ink);
+  font-weight: 650;
+  text-wrap: balance;
+}
+
+.doc-prose h1 {
+  font-size: 1.95em;
+  line-height: 1.2;
+  letter-spacing: -0.022em;
+}
+
+.doc-prose h2 {
+  font-size: 1.45em;
+  line-height: 1.3;
+  letter-spacing: -0.016em;
+}
+
+.doc-prose h3 {
+  font-size: 1.15em;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.doc-prose > * + h1 {
+  margin-top: 1.6em;
+}
+.doc-prose > * + h2 {
+  margin-top: 1.5em;
+}
+.doc-prose > * + h3 {
+  margin-top: 1.3em;
+}
+.doc-prose > h1 + *,
+.doc-prose > h2 + *,
+.doc-prose > h3 + * {
+  margin-top: 0.5em;
+}
+
+/* Inline marks */
+.doc-prose strong {
+  font-weight: 650;
+}
+
+.doc-prose em {
+  font-style: italic;
+}
+
+.doc-prose u {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.doc-prose a {
+  color: var(--doc-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--doc-accent) 40%, transparent);
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+.doc-prose a:hover {
+  text-decoration-color: currentColor;
+}
+
+.doc-prose s {
+  color: var(--doc-muted);
+}
+
+/* Lists */
+.doc-prose ul,
+.doc-prose ol {
+  padding-left: 1.6em;
+}
+
+.doc-prose ul {
+  list-style: disc;
+}
+.doc-prose ul ul {
+  list-style: circle;
+}
+.doc-prose ul ul ul {
+  list-style: square;
+}
+
+.doc-prose ol {
+  list-style: decimal;
+}
+.doc-prose ol ol {
+  list-style: lower-alpha;
+}
+.doc-prose ol ol ol {
+  list-style: lower-roman;
+}
+
+.doc-prose li {
+  padding-left: 0.2em;
+}
+.doc-prose li + li {
+  margin-top: 0.3em;
+}
+.doc-prose li > * + * {
+  margin-top: 0.3em;
+}
+.doc-prose li > ul,
+.doc-prose li > ol {
+  margin-top: 0.3em;
+}
+
+.doc-prose ul > li::marker {
+  color: var(--doc-faint);
+}
+.doc-prose ol > li::marker {
+  color: var(--doc-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Quotes, code, rules */
+.doc-prose blockquote {
+  border-left: 3px solid var(--doc-line-strong);
+  padding-left: 1em;
+  color: var(--doc-muted);
+}
+
+.doc-prose code {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.875em;
+  background: var(--doc-code-bg);
+  border-radius: 4px;
+  padding: 0.12em 0.35em;
+}
+
+.doc-prose pre {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 14px;
+  line-height: 1.6;
+  background: var(--doc-code-bg);
+  border: 1px solid var(--doc-line);
+  border-radius: 8px;
+  padding: 0.9em 1.1em;
+  overflow-x: auto;
+  white-space: pre;
+}
+.doc-prose pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+  border-radius: 0;
+}
+
+.doc-prose hr {
+  border: 0;
+  border-top: 1px solid var(--doc-line);
+  margin: 2em 0;
+}
+.doc-prose hr.ProseMirror-selectednode {
+  border-top-color: var(--doc-accent);
+}
+
+/* Empty-document hint (no Placeholder extension needed). */
+.doc-sheet[data-empty] .doc-prose > :first-child::before {
+  content: "Start writing…";
+  position: absolute;
+  color: var(--doc-faint);
+  pointer-events: none;
+  user-select: none;
+}
+.doc-sheet[data-empty][data-readonly] .doc-prose > :first-child::before {
+  content: "This document is empty.";
+}
+
+/* Read-only documents: plain cursor, no caret. */
+.doc-sheet[data-readonly] .doc-prose {
+  caret-color: transparent;
+}

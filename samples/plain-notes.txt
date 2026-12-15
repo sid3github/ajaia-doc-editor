@@ -1,0 +1,11 @@
+Grocery run and weekend plans
+
+Saturday morning: farmers market.
+Buy apples, bread, and coffee beans.
+Ask about the <cheese> stall & its hours.
+
+Sunday: call Mum, then finish the reading for book club.
+
+Lines that start with # or * stay as plain text in a .txt file:
+# not a heading
+* not a bullet

@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Minimal, calm, crisp: warm-neutral paper, near-black ink,
+ * one ink-blue accent. Use these via Tailwind (bg-surface, text-ink-muted, ...).
+ */
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-canvas: #f7f7f5; /* page background */
+  --color-surface: #ffffff; /* cards, the document sheet */
+  --color-line: #e6e5e1; /* borders, dividers */
+  --color-line-strong: #d4d3ce;
+  --color-ink: #1c1c1a; /* primary text */
+  --color-ink-muted: #5f5e5a; /* secondary text */
+  --color-ink-faint: #8f8e89; /* hints, timestamps */
+  --color-accent: #2f5bd3; /* links, primary buttons, focus */
+  --color-accent-hover: #2549b0;
+  --color-accent-soft: #eaf0fd;
+  --color-danger: #b42318;
+  --color-danger-soft: #fdecea;
+  --color-success: #1f7a4d;
+  --color-warning: #9a6700;
+}
+
+:root {
+  /* Height of the sticky app header (h-14); the editor's sticky bar sits under it. */
+  --app-header-height: 3.5rem;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: #cfdcfb;
+}
